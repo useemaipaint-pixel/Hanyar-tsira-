@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "PlatformBootstrap": {
+      "title": "PlatformBootstrap",
+      "description": "One-time Super Admin bootstrap lock record",
+      "type": "object",
+      "properties": {
+        "claimed": { "type": "boolean" },
+        "superAdminUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["claimed", "superAdminUid", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global Hanyar Tsira application settings controlled by Admin",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "telegramUrl": { "type": "string" },
+        "supportedLanguages": { "type": "array" },
+        "defaultLanguage": { "type": "string" },
+        "allowDownloads": { "type": "boolean" },
+        "allowStreaming": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "featuredSectionOrder": { "type": "array" },
+        "hiddenSections": { "type": "array" },
+        "privacyPolicy": { "type": "string" },
+        "termsAndConditions": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "defaultLanguage", "allowDownloads", "allowStreaming", "notificationsEnabled", "maintenanceMode", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Role-based admin account with hashed passcode",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "CONTENT_MANAGER", "NOTIFICATION_MANAGER", "MODERATOR"] },
+        "active": { "type": "boolean" },
+        "passcodeHash": { "type": "string" },
+        "passcodeSalt": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "passcodeHash", "passcodeSalt", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and access state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "preferredLanguage": { "type": "string" },
+        "totalPlays": { "type": "integer" },
+        "totalDownloads": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "status", "preferredLanguage", "totalPlays", "totalDownloads", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Admin-managed content category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "ARCHIVED"] },
+        "sortOrder": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Scholar": {
+      "title": "Scholar",
+      "description": "Islamic scholar profile managed by Admin",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "description": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "categories": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "bio", "description", "categories", "featured", "active", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AudioItem": {
+      "title": "AudioItem",
+      "description": "Audio lecture or recitation",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "scholarId": { "type": "string" },
+        "scholarName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT", "SCHEDULED"] },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "playlistName": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "playCount": { "type": "integer" },
+        "downloadCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "scholarId", "scholarName", "audioUrl", "durationSeconds", "fileSizeBytes", "featured", "status", "sortOrder", "playCount", "downloadCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "VideoItem": {
+      "title": "VideoItem",
+      "description": "Video lecture",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "scholarId": { "type": "string" },
+        "scholarName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "hdVideoUrl": { "type": "string" },
+        "sdVideoUrl": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT", "SCHEDULED"] },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "viewCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "scholarId", "scholarName", "videoUrl", "durationSeconds", "fileSizeBytes", "featured", "status", "viewCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Curated audio playlist",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "audioIds": { "type": "array" },
+        "coverUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "audioIds", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage featured banner managed by Admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "ctaLabel": { "type": "string" },
+        "targetRoute": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "sortOrder", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform announcement banner",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Broadcast or scheduled notification",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["NEW_AUDIO", "NEW_VIDEO", "NEW_SCHOLAR", "ANNOUNCEMENT", "IMPORTANT_UPDATE"] },
+        "targetType": { "type": "string", "enum": ["ALL", "USER"] },
+        "targetUserId": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["SENT", "SCHEDULED"] },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "targetType", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserLibraryItem": {
+      "title": "UserLibraryItem",
+      "description": "Per-user favorite, resume position, and download history",
+      "type": "object",
+      "properties": {
+        "mediaId": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "title": { "type": "string" },
+        "scholarName": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "lastPositionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "downloaded": { "type": "boolean" },
+        "playCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaId", "mediaType", "title", "scholarName", "favorite", "lastPositionMs", "durationMs", "downloaded", "playCount", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Per-user targeted notification and read status",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "read", "createdAt", "updatedAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Real user engagement event",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["AUDIO_PLAY", "VIDEO_VIEW", "AUDIO_DOWNLOAD", "USER_REGISTER"] },
+        "mediaId": { "type": "string" },
+        "scholarId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "eventType", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin audit log entry",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actionType": { "type": "string" },
+        "description": { "type": "string" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actionType", "description", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/platform_meta/bootstrap": {
+      "schema": { "$ref": "#/entities/PlatformBootstrap" },
+      "description": "Initial Super Admin bootstrap lock"
+    },
+    "/platform_meta/settings": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global platform settings"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Admin RBAC accounts"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles"
+    },
+    "/users/{userId}/library/{itemId}": {
+      "schema": { "$ref": "#/entities/UserLibraryItem" },
+      "description": "User favorites, listening/viewing history, and download records"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Targeted user notifications"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Content categories"
+    },
+    "/scholars/{scholarId}": {
+      "schema": { "$ref": "#/entities/Scholar" },
+      "description": "Scholars directory"
+    },
+    "/audios/{audioId}": {
+      "schema": { "$ref": "#/entities/AudioItem" },
+      "description": "Audio catalog"
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoItem" },
+      "description": "Video catalog"
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Curated playlists"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Homepage banners"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Broadcast notifications"
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Real user engagement analytics"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin activity audit logs"
+    }
+  }
+}
